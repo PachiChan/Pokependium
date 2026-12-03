@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8"/>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+		<title>Type Matchup Generator - Poképendium</title>
+		<meta name="description" content="Input any Pokémon name or elemental type to generate separate lists of Pokémon it is Weak Against and Strong Against across Gen 1–4." />
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<div class="pokedex-strip">
+			<div class="strip-crimson"></div>
+			<div class="strip-yellow"></div>
+			<div class="strip-cobalt"></div>
+		</div>
+		<header class="site-header">
+			<div class="header-container">
+				<div class="brand-wrapper">
+					<div class="sensor-lens" aria-hidden="true"></div>
+					<div class="sensor-indicators" aria-hidden="true">
+						<span class="sensor-led led-crimson"></span>
+						<span class="sensor-led led-yellow"></span>
+						<span class="sensor-led led-cobalt"></span>
+					</div>
+					<a href="index.html" class="brand-link">
+						<span class="brand-title">POKÉ<span class="brand-crimson">PEN</span><span class="brand-yellow">DIUM</span></span>
+					</a>
+				</div>
+				<nav class="header-nav" aria-label="Primary Navigation">
+					<a href="index.html" class="nav-btn">Home</a>
+					<div class="nav-dropdown" id="regions-dropdown">
+						<button type="button" class="nav-btn nav-dropdown-trigger" id="regions-dropdown-btn" aria-haspopup="true" aria-expanded="false">
+							<span>Regions</span>
+							<svg class="dropdown-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+						</button>
+						<div class="nav-dropdown-menu" role="menu" aria-label="Pokédex Regions">
+							<a href="kanto.html" class="dropdown-item" role="menuitem">
+								<span>Kanto</span>
+								<span class="dropdown-item-meta">Gen 1 · #001–151</span>
+							</a>
+							<a href="johto.html" class="dropdown-item" role="menuitem">
+								<span>Johto</span>
+								<span class="dropdown-item-meta">Gen 2 · #152–251</span>
+							</a>
+							<a href="hoenn.html" class="dropdown-item" role="menuitem">
+								<span>Hoenn</span>
+								<span class="dropdown-item-meta">Gen 3 · #252–386</span>
+							</a>
+							<a href="sinnoh.html" class="dropdown-item" role="menuitem">
+								<span>Sinnoh</span>
+								<span class="dropdown-item-meta">Gen 4 · #387–493</span>
+							</a>
+						</div>
+					</div>
+					<a href="search.html" class="nav-btn active-matchup" aria-current="page">Type Matchup</a>
+					<span class="favorites-pill" title="Saved Favorites">
+						<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+						<span id="favorites-count-badge" class="fav-count">5</span>
+					</span>
+				</nav>
+			</div>
+		</header>
+		<main class="main-wrapper">
+			<section class="matchup-hero">
+				<div class="intro-badge">
+					<span class="badge-dot"></span>
+					<span>Gen 1–4 Battle Matchup Calculator</span>
+				</div>
+				<h1 class="intro-title">
+					TYPE <span class="brand-crimson">MATCH</span><span class="brand-yellow">UP</span>
+				</h1>
+				<p class="intro-description">
+					Enter any Pokémon name from Kanto, Johto, Hoenn, or Sinnoh—or enter an Elemental Type—to generate
+					two separate lists: Pokémon you are <strong>Weak Against</strong> and Pokémon you are <strong>Strong Against</strong>.
+				</p>
+			</section>
+			<section class="matchup-input-section">
+				<div class="matchup-autocomplete-wrap">
+					<form class="search-form" id="matchup-form">
+						<svg class="search-icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3/></svg>"
+						<input
+							type="text"
+							id="matchup-input"
+							class="search-input"
+							autocomplete="off"
+							placeholder="Search any Pokémon name, Dex#, or Elemental type..."
+						/>
+						<button type="submit" id="matchup-submit-btn" class="search-submit-btn">
+							<span>Analyze</span>
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+						</button>
+					</form>
+					<div id="matchup-suggestions" class="matchup-suggestions display-none"></div>
+				</div>
+				<div class="matchup-controls-card">
+					<div class="matchup-filter-row">
+						<div class="filter-block-title">Select an Elemental Type or Scope Results by Region</div>
+						<div>
+							<select id="matchup-region-select" class="sort-dropdown" aria-label=""Filter Matchups by Region">
+								<option value="all">All Regions (Gen 1-4)</option>
+								<option value="1">Gen 1: Kanto</option>
+								<option value="2">Gen 2: Johto</option>
+								<option value="3">Gen 3: Hoenn</option>
+								<option value="4">Gen 4: Sinnoh</option>
+							</select>
+						</div>
+					</div>
+					<div class="type-filter-group">
+						<button type="button" class="type-filter-btn type-normal" data-matchup-type="Normal">Normal</button>
+						<button type="button" class="type-filter-btn type-fire" data-matchup-type="Fire"Fire</button>
+						<button type="button" class="type-filter-btn type-water" data-matchup-type="Water">Water</button>
+						<button type="button" class="type-filter-btn type-grass" data-matchup-type="Grass">Grass</button>
+						<button type="button" class="type-filter-btn type-electric" data-matchup-type="Electric">Electric</button>
+						<button type="button" class="type-filter-btn type-ice" data-matchup-type="Ice">Ice</button>
+						<button type="button" class="type-filter-btn type-fighting" data-matchup-type="Fighting">Fighting</button>
+						<button type="button" class="type-filter-btn type-poison" data-matchup-type="Poison">Poison</button>
+						<button type="button" class="type-filter-btn type-ground" data-matchup-type="Ground">Ground</button>
+						<button type="button" class="type-filter-btn type-flying" data-matchup-type="Flying">Flying</button>
+						<button type="button" class="type-filter-btn type-psychic" data-matchup-type="Psychic">Psychic</button>
+						<button type="button" class="type-filter-btn type-bug" data-matchup-type="Bug">Bug</button>
+						<button type="button" class="type-filter-btn type-rock" data-matchup-type="Rock">Rock</button>
+						<button type="button" class="type-filter-btn type-ghost" data-matchup-type="Ghost">Ghost</button>
+						<button type="button" class="type-filter-btn type-dragon" data-matchup-type="Dragon">Dragon</button>
+						<button type="button" class="type-filter-btn type-dark" data-matchup-type="Dark">Dark</button>
+						<button type="button" class="type-filter-btn type-steel" data-matchup-type="Steel">Steel</button>
+						<button type="button" class="type-filter-btn type-fairy" data-matchup-type="Fairy">Fairy</button>
+					</div>
+				</div>
+			</section>
+			<section id="matchup-idle-state" class="matchup-idle-card">
+				<div class="matchup-idle-icon" aria-hidden="true">
+					<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r=8"/><path d="m21 21-4.3-4.3"/></svg>
+				</div>
+				<h2 class="matchup-idle-title">Search to Generate Matchup Tables</h2>
+				<p class="matchup-idle-copy">
+				Use the search bar above to look up any Pokémon from Kanto, Johto, Hoenn or Sinnoh - or pick an Elemental Type - to view its complete matchup table.
+				</p>
+			</section>
+			<div id="matchup-error-box" class="matchup-error-box display-none">
+				No matching Pokémon or Elemental Type found in Generations 1-4. Try typing a valid Pokémon name, Dex number or an Elemental Type like "Fire" or "Water / Ground".
+			</div>
+			<section id="matchup-target-banner" class="matchup-target-section display-none">
+				<div class="matchup-target-banner">
+					<div id="matchup-target-identity" class="matchup-target-identity"></div>
+				</div>
+				<div class="matchup-overview-card">
+					<div class="matchup-overview-header">
+						<h2 class="matchup-overview-title">Pokémon &amp; Type Matchup Profile</h2>
+					</div>
+					<div class="matchup-table-wrap">
+						<table class="matchup-table matchup-overview-table">
+							<thead>
+								<tr>
+									<th>Target</th>
+									<th>Type(s)</th>
+									<th>Base Stats</th>
+									<th>Weak Against (Types)</th>
+									<th>Strong Against (Types)</th>
+									<th>Resists / Immune</th>
+								</tr>
+							</thead>
+							<tbody id="matchup-overview-tbody"></tbody>
+						</table>
+					</div>
+				</div>
+			</section>
+			<section id="matchup-columns" class="matchup-columns display-none">
+				<div id="weak-against-panel" class="matchup-panel matchup-panel-weak">
+					<div class="matchup-panel-header">
+						<h2 class="matchup-panel-title">Weak Against</h2>
+						<span id="weak-count-tag" class="matchup-count-tag count-weak"> 0 Pokémon</span>
+					</div>
+					<div class="matchup-type-summary">
+						<span class="summary-label">Types that are super-effective against this type / Pokémon:</span>
+						<div id="weak-types-summary" class="summary-pills-wrap"></div>
+					</div>
+					<div class="matchup-table-wrap matchup-table-scroll">
+						<table class="matchup-table" araia-label="Weak Against Pokémon Table">
+							<thead>
+								<tr>
+									<th>Dex#</th>
+									<th>Pokémon</th>
+									<th>Region</th>
+									<th>Type(s)</th>
+									<th>Factor</th>
+								</tr>
+							</thead>
+							<tbody id="weak-pokemon-list"></tbody>
+						</table>
+					</div>
+				</div>
+				<div id="strong-against-panel" class="matchup-panel matchup-panel-strong">
+					<div class="matchup-panel-header">
+						<h2 class="matchup-panel-title">Strong Against</h2>
+						<span id="strong-count-tag" class="matchup-count-tag count-strong">0 Pokémon</span>
+					</div>
+
+					<div class="matchup-type-summary">
+						<span class="summary-label">Types that are weak against this type / Pokémon:</span>
+						<div id="strong-types-summary" class="summary-pills-wrap"></div>
+					</div>
+					<div class="matchup-table-wrap matchup-table-scroll">
+						<table class="matchup-table" aria-label="Strong Against Pokémon Table">
+							<thead>
+								<tr>
+									<th>Dex#</th>
+									<th>Pokémon</th>
+									<th>Region</th>
+									<th>Type(s)</th>
+									<th>Factor</th>
+								</tr>
+							</thead>
+							<tbody id="strong-pokemon-list"></tbody>
+						</table>
+					</div>
+				</div>
+			</section>
+		</main>
+		<div id="pokemon-modal" class="modal-backdrop display-none" role="dialog" aria-modal="true">
+			<div class="modal-box">
+				<button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Close Dossier">
+					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+				</button>
+				<div class="modal-hero">
+					<div class="modal-art-box">
+						<img id="modal-img" src="" alt="" class="mdoal-art-img" referrerpolicy="no-referrer"/>
+					</div>
+					<div class="modal-hero-info">
+						<div id="modal-dex" class="modal-dex">#0001</div>
+						<h2 id="modal-name" class="modal-name">Bulbasaur</h2>
+						<div id="modal-genus" class="modal-genus">Seed Pokémon</div>
+						<div id="modal-types" class="modal-types-row"></div>
+					</div>
+				</div>
+				<blockquote id="modal-lore" class="spotlight-lore-box modal-lore"></blockquote>
+				<div class="modal-stats-title">Base Stat Dossier</div>
+				<div id="modal-stats" class="modal-stats-grid"></div>
+				<div class="modal-actions-row">
+					<button type="button" id="modal-cry-btn" class="btn-cry">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+						<span>Play Cry</span>
+					</button>
+				</div>
+			</div>
+		</div>
+		<footer class="site-footer">
+			<div class="footer-container">
+				<div>
+					<span class="footer-brand">POKÉPENDIUM</span>
+					<span> · Unofficial Pokémon Compendium & Battle Database </span>
+					<div class="footer-legal-notice">
+						Pokémon and Pokémon character names are trademarks of Nintendo, Creatures Inc., and Game Freak.
+						This is an independent fan project not affiliated with or endorsed by Nintendo.
+					</div>
+				</div>
+				<div class="footer-links">
+					<a href="index.html">Home</a>
+					<a href="kanto.html">Kanto</a>
+					<a href="Johto.html">Johto</a>
+					<a href="hoenn.html">Hoenn</a>
+					<a href="sinnoh.html">Sinnoh</a>
+					<a href="search.html">Type Matchup</a>
+					<button type="button" id="footer-top-btn">Back to Top ↑</button>
+				</div>
+			</div>
+		</footer>
+
+		<script type="module" src="/src/matchupPage.ts"></script>
+	</body>
+</html>
